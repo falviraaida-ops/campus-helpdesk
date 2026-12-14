@@ -1,0 +1,110 @@
+'use strict';
+
+const ROLES = Object.freeze({
+  REPORTER: 'REPORTER',
+  TECHNICIAN: 'TECHNICIAN',
+  ADMIN: 'ADMIN',
+});
+
+const ROLE_VALUES = Object.freeze(Object.values(ROLES));
+
+const TICKET_STATUS = Object.freeze({
+  OPEN: 'Open',
+  IN_PROGRESS: 'In Progress',
+  RESOLVED: 'Resolved',
+});
+
+const STATUSES = Object.freeze(Object.values(TICKET_STATUS));
+
+const VERIFICATION_STATUS = Object.freeze({
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+});
+
+const VERIFICATION_STATUSES = Object.freeze(Object.values(VERIFICATION_STATUS));
+
+const PRIORITIES = Object.freeze(['LOW', 'MEDIUM', 'HIGH', 'URGENT']);
+const LEGACY_URGENCIES = Object.freeze(['HIGH', 'MEDIUM', 'LOW']);
+
+// Kategori awal. Kategori tetap dapat ditambah admin dan disimpan di tabel categories.
+const CATEGORIES = Object.freeze(['BUILDING', 'IT', 'LABORATORY']);
+const URGENCIES = PRIORITIES;
+
+const SLA_HOURS = Object.freeze({
+  URGENT: 2,
+  HIGH: 4,
+  MEDIUM: 24,
+  LOW: 48,
+});
+
+const AT_RISK_THRESHOLD = 0.25;
+
+const SLA_STATUS = Object.freeze({
+  ON_TRACK: 'On Track',
+  AT_RISK: 'At Risk',
+  BREACHED: 'Breached',
+  MET: 'Met',
+});
+
+const AUDIT_ACTION = Object.freeze({
+  CREATE: 'CREATE',
+  CLAIM: 'CLAIM',
+  RESOLVE: 'RESOLVE',
+  ASSIGN: 'ASSIGN',
+  VERIFY_ACCEPT: 'VERIFY_ACCEPT',
+  VERIFY_REJECT: 'VERIFY_REJECT',
+  PRIORITY_CHANGE: 'PRIORITY_CHANGE',
+  COMMENT: 'COMMENT',
+  ATTACHMENT: 'ATTACHMENT',
+  RATING: 'RATING',
+  USER_CREATE: 'USER_CREATE',
+  USER_UPDATE: 'USER_UPDATE',
+  CATEGORY_CREATE: 'CATEGORY_CREATE',
+  CATEGORY_UPDATE: 'CATEGORY_UPDATE',
+  SLA_UPDATE: 'SLA_UPDATE',
+});
+
+const AUDIT_ACTIONS = Object.freeze(Object.values(AUDIT_ACTION));
+
+const NOTIFICATION_TYPE = Object.freeze({
+  TICKET_CREATED: 'TICKET_CREATED',
+  TICKET_VERIFIED: 'TICKET_VERIFIED',
+  TICKET_REJECTED: 'TICKET_REJECTED',
+  TICKET_ASSIGNED: 'TICKET_ASSIGNED',
+  TICKET_CLAIMED: 'TICKET_CLAIMED',
+  TICKET_RESOLVED: 'TICKET_RESOLVED',
+  COMMENT_ADDED: 'COMMENT_ADDED',
+  ATTACHMENT_ADDED: 'ATTACHMENT_ADDED',
+  RATING_ADDED: 'RATING_ADDED',
+  SLA_AT_RISK: 'SLA_AT_RISK',
+  SLA_BREACHED: 'SLA_BREACHED',
+});
+
+const ATTACHMENT_LIMIT_BYTES = 5 * 1024 * 1024;
+const ATTACHMENT_ALLOWED_MIME_TYPES = Object.freeze([
+  'image/jpeg',
+  'image/png',
+  'application/pdf',
+]);
+
+module.exports = {
+  ROLES,
+  ROLE_VALUES,
+  TICKET_STATUS,
+  STATUSES,
+  VERIFICATION_STATUS,
+  VERIFICATION_STATUSES,
+  PRIORITIES,
+  LEGACY_URGENCIES,
+  CATEGORIES,
+  URGENCIES,
+  SLA_HOURS,
+  AT_RISK_THRESHOLD,
+  SLA_STATUS,
+  AUDIT_ACTION,
+  AUDIT_ACTIONS,
+  NOTIFICATION_TYPE,
+  ATTACHMENT_LIMIT_BYTES,
+  ATTACHMENT_ALLOWED_MIME_TYPES,
+};
